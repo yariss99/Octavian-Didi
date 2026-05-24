@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academia Transformărilor</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #eef7ff, #f8fcff);
+      color: #333;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .hero {
+      background: white;
+      border-radius: 30px;
+      padding: 40px 20px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.08);
+      margin-bottom: 30px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      color: #2c5fa8;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #555;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 25px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.08);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h2 {
+      margin-top: 15px;
+      margin-bottom: 10px;
+      color: #2b5fab;
+    }
+
+    .emoji {
+      font-size: 4rem;
+    }
+
+    .lab {
+      display: none;
+      background: white;
+      border-radius: 25px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.08);
+    }
+
+    .lab.active {
+      display: block;
+    }
+
+    .lab h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2c5fa8;
+    }
+
+    .pipe {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 25px 0;
+    }
+
+    .unit {
+      background: #dcecff;
+      padding: 12px 18px;
+      border-radius: 15px;
+      font-weight: bold;
+    }
+
+    .arrow {
+      font-size: 24px;
+      color: #2c5fa8;
+    }
+
+    .controls {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    input, select, button {
+      padding: 12px;
+      margin: 10px;
+      border-radius: 12px;
+      border: 1px solid #bbb;
+      font-size: 18px;
+    }
+
+    button {
+      background: #2c5fa8;
+      color: white;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #1f4c88;
+    }
+
+    .result {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #207520;
+    }
+
+    .explanation {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 18px;
+      color: #555;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      input, select, button {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="hero">
+    <h1>🧪 Academia Transformărilor</h1>
+    <p>Învață transformările de unități într-un mod logic, intuitiv și distractiv!</p>
+  </div>
+
+  <div class="cards">
+    <div class="card" onclick="openLab('metru')">
+      <div class="emoji">📏</div>
+      <h2>Laboratorul Metrului</h2>
+      <p>Transformări pentru lungime</p>
+    </div>
+
+    <div class="card" onclick="openLab('litru')">
+      <div class="emoji">🚰</div>
+      <h2>Laboratorul Litrului</h2>
+      <p>Transformări pentru capacitate</p>
+    </div>
+
+    <div class="card" onclick="openLab('kilogram')">
+      <div class="emoji">⚖️</div>
+      <h2>Laboratorul Kilogramului</h2>
+      <p>Transformări pentru masă</p>
+    </div>
+  </div>
+
+  <div class="lab" id="metru">
+    <h2>📏 Laboratorul Metrului</h2>
+
+    <div class="pipe">
+      <div class="unit">km</div><div class="arrow">→</div>
+      <div class="unit">hm</div><div class="arrow">→</div>
+      <div class="unit">dam</div><div class="arrow">→</div>
+      <div class="unit">m</div><div class="arrow">→</div>
+      <div class="unit">dm</div><div class="arrow">→</div>
+      <div class="unit">cm</div><div class="arrow">→</div>
+      <div class="unit">mm</div>
+    </div>
+
+    <div class="controls">
+      <input type="number" id="metruValue" placeholder="Scrie valoarea">
+
+      <select id="metruFrom">
+        <option>km</option><option>hm</option><option>dam</option>
+        <option selected>m</option>
+        <option>dm</option><option>cm</option><option>mm</option>
+      </select>
+
+      <select id="metruTo">
+        <option>km</option><option>hm</option><option>dam</option>
+        <option>m</option>
+        <option>dm</option><option selected>cm</option><option>mm</option>
+      </select>
+
+      <br>
+      <button onclick="transformMetru()">Transformă</button>
+    </div>
+
+    <div class="result" id="metruResult"></div>
+    <div class="explanation" id="metruExplanation"></div>
+  </div>
+
+  <div class="lab" id="litru">
+    <h2>🚰 Laboratorul Litrului</h2>
+
+    <div class="pipe">
+      <div class="unit">kL</div><div class="arrow">→</div>
+      <div class="unit">hL</div><div class="arrow">→</div>
+      <div class="unit">daL</div><div class="arrow">→</div>
+      <div class="unit">L</div><div class="arrow">→</div>
+      <div class="unit">dL</div><div class="arrow">→</div>
+      <div class="unit">cL</div><div class="arrow">→</div>
+      <div class="unit">mL</div>
+    </div>
+
+    <div class="controls">
+      <input type="number" id="litruValue" placeholder="Scrie valoarea">
+
+      <select id="litruFrom">
+        <option>kL</option><option>hL</option><option>daL</option>
+        <option selected>L</option>
+        <option>dL</option><option>cL</option><option>mL</option>
+      </select>
+
+      <select id="litruTo">
+        <option>kL</option><option>hL</option><option>daL</option>
+        <option>L</option>
+        <option>dL</option><option>cL</option><option selected>mL</option>
+      </select>
+
+      <br>
+      <button onclick="transformLitru()">Transformă</button>
+    </div>
+
+    <div class="result" id="litruResult"></div>
+    <div class="explanation" id="litruExplanation"></div>
+  </div>
+
+  <div class="lab" id="kilogram">
+    <h2>⚖️ Laboratorul Kilogramului</h2>
+
+    <div class="pipe">
+      <div class="unit">t</div><div class="arrow">→</div>
+      <div class="unit">q</div><div class="arrow">→</div>
+      <div class="unit">kg</div><div class="arrow">→</div>
+      <div class="unit">hg</div><div class="arrow">→</div>
+      <div class="unit">dag</div><div class="arrow">→</div>
+      <div class="unit">g</div><div class="arrow">→</div>
+      <div class="unit">mg</div>
+    </div>
+
+    <div class="controls">
+      <input type="number" id="kgValue" placeholder="Scrie valoarea">
+
+      <select id="kgFrom">
+        <option>t</option><option>q</option><option selected>kg</option>
+        <option>hg</option><option>dag</option><option>g</option><option>mg</option>
+      </select>
+
+      <select id="kgTo">
+        <option>t</option><option>q</option><option>kg</option>
+        <option>hg</option><option>dag</option><option selected>g</option><option>mg</option>
+      </select>
+
+      <br>
+      <button onclick="transformKg()">Transformă</button>
+    </div>
+
+    <div class="result" id="kgResult"></div>
+    <div class="explanation" id="kgExplanation"></div>
+  </div>
+
+  <div class="footer">
+    Academia Transformărilor • Creată pentru învățare modernă ✨
+  </div>
+
+</div>
+
+<script>
+function openLab(id) {
+  document.querySelectorAll('.lab').forEach(lab => {
+    lab.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: document.getElementById(id).offsetTop - 20, behavior: 'smooth' });
+}
+
+function explain(order, from, to) {
+  const fromIndex = order.indexOf(from);
+  const toIndex = order.indexOf(to);
+
+  if (fromIndex < toIndex) {
+    return 'Mergem spre unități mai mici → ÎNMULȚIM.';
+  }
+
+  if (fromIndex > toIndex) {
+    return 'Mergem spre unități mai mari → ÎMPĂRȚIM.';
+  }
+
+  return 'Unitățile sunt identice.';
+}
+
+function transformMetru() {
+  const factors = {km:1000, hm:100, dam:10, m:1, dm:0.1, cm:0.01, mm:0.001};
+  const order = ['km','hm','dam','m','dm','cm','mm'];
+
+  const value = parseFloat(document.getElementById('metruValue').value);
+  const from = document.getElementById('metruFrom').value;
+  const to = document.getElementById('metruTo').value;
+
+  if(isNaN(value)) return;
+
+  const result = value * factors[from] / factors[to];
+
+  document.getElementById('metruResult').innerHTML = `${value} ${from} = ${result} ${to}`;
+  document.getElementById('metruExplanation').innerHTML = explain(order, from, to);
+}
+
+function transformLitru() {
+  const factors = {kL:1000, hL:100, daL:10, L:1, dL:0.1, cL:0.01, mL:0.001};
+  const order = ['kL','hL','daL','L','dL','cL','mL'];
+
+  const value = parseFloat(document.getElementById('litruValue').value);
+  const from = document.getElementById('litruFrom').value;
+  const to = document.getElementById('litruTo').value;
+
+  if(isNaN(value)) return;
+
+  const result = value * factors[from] / factors[to];
+
+  document.getElementById('litruResult').innerHTML = `${value} ${from} = ${result} ${to}`;
+  document.getElementById('litruExplanation').innerHTML = explain(order, from, to);
+}
+
+function transformKg() {
+  const factors = {t:1000000, q:100000, kg:1000, hg:100, dag:10, g:1, mg:0.001};
+  const order = ['t','q','kg','hg','dag','g','mg'];
+
+  const value = parseFloat(document.getElementById('kgValue').value);
+  const from = document.getElementById('kgFrom').value;
+  const to = document.getElementById('kgTo').value;
+
+  if(isNaN(value)) return;
+
+  const result = value * factors[from] / factors[to];
+
+  document.getElementById('kgResult').innerHTML = `${value} ${from} = ${result} ${to}`;
+  document.getElementById('kgExplanation').innerHTML = explain(order, from, to);
+}
+</script>
+
+</body>
+</html>
